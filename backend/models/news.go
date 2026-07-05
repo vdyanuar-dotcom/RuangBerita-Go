@@ -7,7 +7,7 @@ type News struct {
 	Title          string    `json:"title"`
 	Slug           string    `json:"slug"`
 	Content        string    `json:"content"`
-	Image          string    `json:"image"`
+	Thumbnail string `gorm:"column:thumbnail" json:"thumbnail"`
 	NewsCategoryID uint      `json:"news_category_id"`
 	AuthorID       uint      `json:"author_id"`
 	CreatedAt      time.Time

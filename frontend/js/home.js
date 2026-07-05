@@ -1,31 +1,49 @@
 const container = document.getElementById("news-container");
 
-for(let i=1;i<=6;i++){
+async function loadNews() {
 
-container.innerHTML += `
-<div class="col-md-4">
+    try {
 
-<div class="card">
+        const response = await fetch("http://localhost:8080/api/news");
+        const result = await response.json();
 
-<img src="https://picsum.photos/400/200?random=${i}" class="card-img-top">
+        container.innerHTML = "";
 
-<div class="card-body">
+        result.data.forEach(news => {
 
-<h5>Judul Berita ${i}</h5>
+            container.innerHTML += `
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow">
 
-<p>
-Ini hanya contoh tampilan.
-</p>
+                        <img src="http://localhost:8080/uploads/${news.thumbnail}"
+                             class="card-img-top"
+                             style="height:220px;object-fit:cover;">
 
-<a href="#" class="btn btn-primary">
-Baca Selengkapnya
-</a>
+                        <div class="card-body">
 
-</div>
+                            <h5>${news.title}</h5>
 
-</div>
+                            <p>
+                                ${news.content.substring(0,100)}...
+                            </p>
 
-</div>
-`;
+                            <a href="detail.html?slug=${news.slug}" class="btn btn-primary">
+                                Baca Selengkapnya
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
 
 }
+
+loadNews();
