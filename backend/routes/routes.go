@@ -3,6 +3,8 @@ package routes
 import (
 	"net/http"
 
+	"ruangberita/controllers"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -13,5 +15,10 @@ func SetupRoutes(r *gin.Engine) {
 			"message": "Selamat Datang di Ruang Berita API",
 		})
 	})
+
+	api := r.Group("/api")
+	{
+		api.GET("/news", controllers.GetNews)
+	}
 
 }
