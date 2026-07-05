@@ -8,6 +8,7 @@ import (
 	"github.com/joho/godotenv"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
+	"ruangberita/models"
 )
 
 var DB *gorm.DB
@@ -42,5 +43,12 @@ func ConnectDatabase() {
 
 	DB = db
 
+	DB.AutoMigrate(
+	&models.User{},
+	&models.Author{},
+	&models.Banner{},
+	&models.NewsCategory{},
+	&models.News{},
+)
 	fmt.Println("✅ Database Connected")
 }
