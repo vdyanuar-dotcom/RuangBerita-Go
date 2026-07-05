@@ -1,12 +1,15 @@
 package main
 
 import (
+	"ruangberita/config"
 	"ruangberita/routes"
 
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+
+	config.ConnectDatabase()
 
 	r := gin.Default()
 
