@@ -1,80 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ruang Berita</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="css/style.css">
-</head>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#"> 📰 Ruang Berita </a>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-
-        <a class="navbar-brand fw-bold" href="#">
-            Ruang Berita
-        </a>
-
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-            <span class="navbar-toggler-icon"></span>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Beranda</a>
+            </li>
 
-            <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Kategori</a>
+            </li>
 
-                <li class="nav-item">
-                    <a class="nav-link active" href="#">
-                        Beranda
-                    </a>
-                </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Tentang</a>
+            </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Kategori
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Login
-                    </a>
-                </li>
-
-            </ul>
-
+            <li class="nav-item">
+              <a class="nav-link" href="#">Login</a>
+            </li>
+          </ul>
         </div>
+      </div>
+    </nav>
 
-    </div>
-</nav>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Portal Berita Indonesia</h1>
 
-<div class="container mt-4">
+        <p>Berita terbaru, terpercaya, dan selalu update.</p>
+      </div>
+    </section>
 
-    <div class="hero">
+    <!-- News -->
 
-        <h2>Selamat Datang di Ruang Berita</h2>
+    <div class="container mt-5">
+      <h2 class="mb-4">Berita Terbaru</h2>
 
-        <p>Portal berita menggunakan Golang.</p>
-
-    </div>
-
-    <h3 class="mt-5 mb-3">
-        Berita Terbaru
-    </h3>
-
-    <div class="row" id="news-container">
-
+      <div class="row" id="news-container"></div>
     </div>
 
-</div>
+    <footer>
+      <div class="container text-center">© 2026 Ruang Berita</div>
+    </footer>
 
-<script src="js/home.js"></script>
-
-</body>
-
+    <script src="js/home.js"></script>
+  </body>
 </html>
