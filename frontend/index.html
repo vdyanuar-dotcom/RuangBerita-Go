@@ -15,53 +15,101 @@
 
   <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#"> 📰 Ruang Berita </a>
+        <a class="navbar-brand fw-bold text-primary" href="index.html">
+          <img src="images/RB.svg" style="height: 40px; margin-right: 8px" />
+        </a>
 
         <button
           class="navbar-toggler"
           data-bs-toggle="collapse"
-          data-bs-target="#menu"
+          data-bs-target="#navbarMenu"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto">
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-4">
             <li class="nav-item">
-              <a class="nav-link active" href="#">Beranda</a>
+              <a class="nav-link active" href="index.html"> Beranda </a>
             </li>
 
-            <li class="nav-item">
-              <a class="nav-link" href="#">Kategori</a>
-            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown"
+              >
+                Kategori
+              </a>
 
-            <li class="nav-item">
-              <a class="nav-link" href="#">Tentang</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#">Login</a>
+              <ul class="dropdown-menu" id="category-menu"></ul>
             </li>
           </ul>
+
+          <form class="d-flex mx-auto" style="width: 300px">
+            <input
+              id="search-input"
+              class="form-control"
+              placeholder="Cari berita..."
+            />
+          </form>
+
+          <div class="d-flex">
+            <a href="#" class="btn btn-link text-dark"> Masuk </a>
+
+            <a href="#" class="btn btn-primary rounded-pill px-4"> Daftar </a>
+          </div>
         </div>
       </div>
     </nav>
 
     <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <h1>Portal Berita Indonesia</h1>
+    <section class="container mt-3">
+      <div class="hero-banner">
+        <img id="hero-image" />
 
-        <p>Berita terbaru, terpercaya, dan selalu update.</p>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <span class="badge bg-primary mb-3"> BERITA TERBARU </span>
+
+          <h1 id="hero-title"></h1>
+
+          <div class="hero-meta">
+            <span id="hero-category"></span>
+
+            <span class="mx-2">•</span>
+
+            <span id="hero-date"></span>
+          </div>
+
+          <p id="hero-content-text"></p>
+
+          <a id="hero-button" class="btn btn-primary mt-3">
+            Baca Selengkapnya
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- News -->
 
     <div class="container mt-5">
-      <h2 class="mb-4">Berita Terbaru</h2>
+      <div class="d-flex align-items-center mb-4">
+        <div
+          style="
+            width: 5px;
+            height: 28px;
+            background: #0d6efd;
+            border-radius: 10px;
+            margin-right: 12px;
+          "
+        ></div>
+
+        <h3 class="m-0 fw-bold">Berita Terkini</h3>
+      </div>
 
       <div class="row" id="news-container"></div>
     </div>
@@ -70,6 +118,9 @@
       <div class="container text-center">© 2026 Ruang Berita</div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="js/home.js"></script>
+
   </body>
 </html>

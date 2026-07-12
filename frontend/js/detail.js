@@ -18,7 +18,7 @@ async function loadDetail() {
             "Penulis : " + news.Author.name;
 
         document.getElementById("category").innerText =
-            "Kategori : " + news.Category.name;
+            "Kategori : " + news.Category.title;
 
         if(news.thumbnail){
 
