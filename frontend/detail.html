@@ -1,51 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Berita</title>
 
-<title>Detail Berita</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-<link rel="stylesheet" href="css/style.css">
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-</head>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- Navbar -->
 
-<nav class="navbar navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/RB.svg" height="40" />
+        </a>
+      </div>
+    </nav>
 
-<div class="container">
+    <!-- Detail -->
 
-<a href="index.html" class="navbar-brand">
-📰 Ruang Berita
-</a>
+    <div class="container mt-5">
+      <div class="row">
+        <!-- KONTEN -->
 
-</div>
+        <div class="col-lg-8">
+          <div class="detail-card">
+            <div class="detail-category" id="category"></div>
 
-</nav>
+            <h1 id="title"></h1>
 
-<div class="container mt-5">
+            <div class="detail-meta">
+              <span id="date"></span>
 
-<h1 id="title"></h1>
+              <span>•</span>
 
-<p class="text-muted">
-<span id="author"></span> |
-<span id="category"></span>
-</p>
+              <span id="author"></span>
+            </div>
 
-<img
-id="thumbnail"
-class="img-fluid rounded mb-4"
-style="max-height:450px;object-fit:cover;width:100%;">
+            <img id="thumbnail" class="img-fluid rounded mb-4" />
 
-<div id="content"></div>
+            <div id="content"></div>
 
-</div>
+            <!-- AUTHOR -->
 
-<script src="js/detail.js"></script>
+            <hr class="my-5" />
 
-</body>
+            <div class="author-box">
+              <img id="author-photo" />
+
+              <div>
+                <h5 id="author-name"></h5>
+
+                <p class="text-muted mb-0">Jurnalis Ruang Berita</p>
+              </div>
+            </div>
+
+            <!-- BERITA TERKAIT -->
+
+            <hr class="my-5" />
+
+            <h3 class="fw-bold mb-4">Berita Terkait</h3>
+
+            <div id="related-news" class="row"></div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <div class="col-lg-4">
+          <div class="popular-card">
+            <h4 class="mb-4">Berita Terpopuler</h4>
+
+            <div id="popular-news"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/detail.js"></script>
+  </body>
 </html>
