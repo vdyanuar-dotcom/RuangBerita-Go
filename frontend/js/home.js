@@ -2,10 +2,9 @@ const container = document.getElementById("news-container");
 
 const heroTitle = document.getElementById("hero-title");
 const heroImage = document.getElementById("hero-image");
-const heroButton = document.getElementById("hero-button");
 const heroCategory = document.getElementById("hero-category");
 const heroDate = document.getElementById("hero-date");
-const heroContentText = document.getElementById("hero-content-text");
+const heroLink = document.getElementById("hero-link");
 
 const categoryMenu = document.getElementById("category-menu");
 
@@ -22,13 +21,13 @@ async function loadCategories() {
 
     result.data.forEach((category) => {
       categoryMenu.innerHTML += `
-                <li>
-                    <a class="dropdown-item"
-                       href="category.html?slug=${category.slug}">
-                        ${category.title}
-                    </a>
-                </li>
-            `;
+        <li>
+          <a class="dropdown-item"
+             href="category.html?slug=${category.slug}">
+            ${category.title}
+          </a>
+        </li>
+      `;
     });
   } catch (err) {
     console.error("Gagal mengambil kategori:", err);
@@ -46,41 +45,46 @@ async function loadNews() {
 
     if (!result.data || result.data.length === 0) {
       container.innerHTML = `
-                <div class="col-12">
-                    <div class="alert alert-warning">
-                        Belum ada berita.
-                    </div>
-                </div>
-            `;
-
+        <div class="col-12">
+          <div class="alert alert-warning">
+            Belum ada berita.
+          </div>
+        </div>
+      `;
       return;
     }
 
-    // ======================
-    // HERO
-    // ======================
+    /* ==========================
+       HERO
+    ========================== */
 
     const hero = result.data[0];
 
-    const heroText = hero.content.replace(/<[^>]*>/g, "");
-
     heroTitle.innerText = hero.title;
 
-    heroContentText.innerText = heroText.substring(0, 180) + "...";
+    heroLink.href = `detail.html?slug=${hero.slug}`;
 
     heroImage.src = `http://localhost:8080/uploads/${hero.thumbnail}`;
 
-    heroButton.href = `detail.html?slug=${hero.slug}`;
+    heroImage.style.cursor = "pointer";
+
+    heroImage.onclick = () => {
+      window.location.href = `detail.html?slug=${hero.slug}`;
+    };
 
     heroCategory.innerText = hero.Category?.title || "UMUM";
 
     const date = new Date(hero.CreatedAt);
 
-    heroDate.innerText = date.toLocaleDateString("id-ID");
+    heroDate.innerText = date.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
 
-    // ======================
-    // CARD BERITA
-    // ======================
+    /* ==========================
+       CARD BERITA
+    ========================== */
 
     container.innerHTML = "";
 
@@ -95,69 +99,69 @@ async function loadNews() {
 
       container.innerHTML += `
 
-                <div class="col-lg-4 col-md-6 mb-4">
+      <div class="col-lg-4 col-md-6 mb-4">
 
-                    <div class="news-card h-100">
+        <div class="news-card h-100">
 
-                        <img
-                            src="${imageUrl}"
-                            alt="${news.title}">
+          <img
+            src="${imageUrl}"
+            alt="${news.title}">
 
-                        <div class="news-card-body">
+          <div class="news-card-body">
 
-                            <div class="news-category">
+            <div class="news-category">
 
-                                ${news.Category?.title || "UMUM"}
+              ${news.Category?.title || "UMUM"}
 
-                            </div>
+            </div>
 
-                            <div class="news-title">
+            <div class="news-title">
 
-                                ${news.title}
+              ${news.title}
 
-                            </div>
+            </div>
 
-                            <div class="news-desc">
+            <div class="news-desc">
 
-                                ${text.substring(0, 120)}...
+              ${text.substring(0,120)}...
 
-                            </div>
+            </div>
 
-                            <div class="news-footer">
+            <div class="news-footer">
 
-                                <span>
+              <span>
 
-                                    Oleh :
-                                    ${news.Author?.name || "-"}
+                Oleh :
+                ${news.Author?.name || "-"}
 
-                                </span>
+              </span>
 
-                                <a href="detail.html?slug=${news.slug}">
+              <a href="detail.html?slug=${news.slug}">
 
-                                    Baca Selengkapnya →
+                Baca Selengkapnya →
 
-                                </a>
+              </a>
 
-                            </div>
+            </div>
 
-                        </div>
+          </div>
 
-                    </div>
+        </div>
 
-                </div>
+      </div>
 
-            `;
+      `;
     });
   } catch (err) {
     console.error("Gagal mengambil berita:", err);
 
     container.innerHTML = `
-            <div class="col-12">
-                <div class="alert alert-danger">
-                    Gagal mengambil data dari server.
-                </div>
-            </div>
-        `;
+      <div class="col-12">
+        <div class="alert alert-danger">
+          Gagal mengambil data dari server.
+        </div>
+      </div>
+    `;
   }
 }
 

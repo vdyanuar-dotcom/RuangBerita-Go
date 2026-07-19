@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ruang Berita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -66,30 +73,26 @@
     </nav>
 
     <!-- Hero -->
-    <section class="container mt-3">
+    <section class="container mt-4">
       <div class="hero-banner">
-        <img id="hero-image" />
+        <img id="hero-image" class="hero-image" />
 
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-          <span class="badge bg-primary mb-3"> BERITA TERBARU </span>
+          <span class="hero-badge"> BERITA TERBARU </span>
 
-          <h1 id="hero-title"></h1>
+          <a id="hero-link" class="hero-title-link">
+            <h1 id="hero-title"></h1>
+          </a>
 
           <div class="hero-meta">
             <span id="hero-category"></span>
 
-            <span class="mx-2">•</span>
+            <span>•</span>
 
             <span id="hero-date"></span>
           </div>
-
-          <p id="hero-content-text"></p>
-
-          <a id="hero-button" class="btn btn-primary mt-3">
-            Baca Selengkapnya
-          </a>
         </div>
       </div>
     </section>
@@ -98,15 +101,7 @@
 
     <div class="container mt-5">
       <div class="d-flex align-items-center mb-4">
-        <div
-          style="
-            width: 5px;
-            height: 28px;
-            background: #0d6efd;
-            border-radius: 10px;
-            margin-right: 12px;
-          "
-        ></div>
+        <div class="section-line"></div>
 
         <h3 class="m-0 fw-bold">Berita Terkini</h3>
       </div>
@@ -121,6 +116,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="js/home.js"></script>
-
   </body>
 </html>

@@ -2,10 +2,24 @@
    GLOBAL
 =========================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+:root {
+  --primary: #0006ff;
+  --primary-dark: #000499;
+  --gradient: linear-gradient(135deg, #0006ff, #000499);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
 body {
   background: #f5f5f5;
-  font-family: Arial, Helvetica, sans-serif;
   padding-top: 75px;
+  color: #222;
 }
 
 /* ===========================
@@ -13,69 +27,131 @@ body {
 =========================== */
 
 .navbar {
-  background: #ffffff !important;
-}
-
-.navbar-brand {
-  font-size: 30px;
-  font-weight: 700;
-  color: #0d6efd !important;
-}
-
-.navbar-brand img {
-  height: 40px;
+  background: #fff !important;
 }
 
 .nav-link {
   color: #555 !important;
-  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--primary) !important;
 }
 
 .nav-link.active {
-  color: #0d6efd !important;
+  color: var(--primary) !important;
   font-weight: 600;
 }
 
 #search-input {
-  border-radius: 20px;
+  border-radius: 30px;
   font-size: 14px;
+}
+
+#search-input:focus {
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 0.2rem rgba(0, 6, 255, 0.2);
 }
 
 /* ===========================
    HERO
 =========================== */
 
-.hero {
-  background: linear-gradient(135deg, #0d6efd, #204ca7);
-  color: white;
-  padding: 60px 0;
-  margin-top: 20px;
-  margin-bottom: 40px;
-}
-
-.hero h1 {
-  font-size: 48px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-.hero p {
-  font-size: 18px;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-.hero img {
+.hero-banner {
+  position: relative;
   width: 100%;
-  height: 420px;
-  object-fit: cover;
-  border-radius: 12px;
+  height: 430px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 50px;
 }
 
-.hero .btn {
-  padding: 12px 25px;
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.15));
+}
+
+.hero-content {
+  position: absolute;
+  left: 45px;
+  bottom: 40px;
+  max-width: 720px;
+  color: #fff;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: var(--gradient);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   HERO LINK
+=========================== */
+
+.hero-title-link {
+  display: inline-block;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+.hero-title-link:link,
+.hero-title-link:visited {
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+.hero-title-link:hover {
+  color: var(--primary) !important;
+  text-decoration: none !important;
+}
+
+.hero-title-link:active {
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+.hero-title-link h1 {
+  color: inherit !important;
+  text-decoration: none !important;
+  margin: 0 0 15px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ===========================
+   HERO META
+=========================== */
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #ddd;
   font-weight: 600;
+}
+
+.hero-meta span:first-child {
+  color: var(--primary);
+  text-transform: uppercase;
 }
 
 /* ===========================
@@ -83,45 +159,32 @@ body {
 =========================== */
 
 .section-title {
-  font-size: 32px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-title::before {
+  content: "";
+  width: 5px;
+  height: 28px;
+  background: var(--primary);
+  border-radius: 20px;
+  margin-right: 12px;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 30px;
   font-weight: 700;
-  margin-bottom: 30px;
 }
 
-/* ===========================
-   CARD
-=========================== */
-
-.card {
-  border: none;
-  border-radius: 15px;
-  overflow: hidden;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-}
-
-.card img {
-  height: 220px;
-  object-fit: cover;
-}
-
-.card-body {
-  padding: 20px;
-}
-
-.card-title {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-.card-text {
-  color: #666;
-  font-size: 15px;
-  line-height: 1.7;
+.section-line {
+  width: 5px;
+  height: 28px;
+  border-radius: 30px;
+  margin-right: 12px;
+  background: var(--gradient);
 }
 
 /* ===========================
@@ -129,30 +192,32 @@ body {
 =========================== */
 
 .news-card {
-  border: none;
+  background: #fff;
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
   transition: 0.3s;
+  height: 100%;
+  transition:.3s;
 }
 
 .news-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 6, 255, 0.12);
 }
 
 .news-card img {
   width: 100%;
-  height: 220px;
+  height: 210px;
   object-fit: cover;
 }
 
 .news-card-body {
-  padding: 16px;
+  padding: 18px;
 }
 
 .news-category {
-  color: #0d6efd;
+  color: var(--gradient);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -162,14 +227,14 @@ body {
 .news-title {
   font-size: 22px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
   margin-bottom: 12px;
 }
 
 .news-desc {
   color: #666;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
   min-height: 70px;
 }
 
@@ -177,9 +242,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 15px;
+  margin-top: 18px;
   font-size: 13px;
-  color: #888;
+  color: #777;
 }
 
 .news-footer a {
@@ -188,15 +253,7 @@ body {
 }
 
 /* ===========================
-   BUTTON
-=========================== */
-
-.btn-primary {
-  border-radius: 8px;
-}
-
-/* ===========================
-   DETAIL BERITA
+   DETAIL
 =========================== */
 
 #title {
@@ -205,9 +262,14 @@ body {
   margin-bottom: 20px;
 }
 
+#thumbnail {
+  width: 100%;
+  border-radius: 12px;
+}
+
 #content {
-  line-height: 1.9;
   font-size: 17px;
+  line-height: 1.9;
 }
 
 #content img {
@@ -215,9 +277,18 @@ body {
   border-radius: 10px;
 }
 
-#thumbnail {
-  width: 100%;
-  border-radius: 12px;
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn-primary {
+  background: var(--gradient);
+  border: none;
+  border-radius: 30px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d23ff, #00038a);
 }
 
 /* ===========================
@@ -226,9 +297,9 @@ body {
 
 footer {
   margin-top: 70px;
-  padding: 30px;
   background: #222;
-  color: white;
+  color: #fff;
+  padding: 30px;
 }
 
 /* ===========================
@@ -236,94 +307,37 @@ footer {
 =========================== */
 
 @media (max-width: 992px) {
-  .hero {
-    text-align: center;
+  .hero-banner {
+    height: 360px;
   }
 
-  .hero h1 {
-    font-size: 34px;
+  .hero-content {
+    left: 25px;
+    bottom: 25px;
+    max-width: 90%;
   }
 
-  .hero img {
-    margin-top: 30px;
-    height: 300px;
+  .hero-title-link h1 {
+    font-size: 28px;
   }
 }
 
 @media (max-width: 768px) {
-  .card img {
-    height: 200px;
+  .hero-banner {
+    height: 300px;
   }
 
-  .hero {
-    padding: 40px 0;
+  .hero-content {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
   }
-}
 
-/* HERO BARU */
+  .hero-title-link h1 {
+    font-size: 22px;
+  }
 
-.hero-banner {
-  position: relative;
-
-  height: 520px;
-
-  border-radius: 18px;
-
-  overflow: hidden;
-}
-
-.hero-banner img {
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-}
-
-.hero-overlay {
-  position: absolute;
-
-  inset: 0;
-
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.hero-content {
-  position: absolute;
-
-  left: 40px;
-
-  bottom: 40px;
-
-  color: white;
-
-  max-width: 700px;
-}
-
-.hero-content h1 {
-  font-size: 46px;
-
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  margin-bottom: 15px;
-}
-
-.hero-content p {
-  font-size: 17px;
-
-  margin-top: 15px;
-}
-
-.hero-meta {
-  font-size: 14px;
-
-  font-weight: 600;
-}
-
-.hero-meta span:first-child {
-  color: #1e88ff;
-
-  text-transform: uppercase;
+  .news-title {
+    font-size: 20px;
+  }
 }
