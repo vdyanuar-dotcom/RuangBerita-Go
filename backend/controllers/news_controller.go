@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"net/http"
+	"strconv"
 
 	"ruangberita/config"
 	"ruangberita/models"
@@ -163,5 +164,95 @@ func GetRelatedNews(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"data": news,
+	})
+}
+
+func DeleteNews(c *gin.Context) {
+
+	id := c.Param("id")
+
+	var news models.News
+
+	// cek apakah berita ada
+	if err := config.DB.First(&news, id).Error; err != nil {
+
+		c.JSON(http.StatusNotFound, gin.H{
+			"success": false,
+			"message": "Berita tidak ditemukan",
+		})
+
+		return
+	}
+
+	// hapus berita
+	if err := config.DB.Delete(&news).Error; err != nil {
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"success": false,
+			"message": "Gagal menghapus berita",
+		})
+
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "Berita berhasil dihapus",
+	})
+
+}
+
+func CreateNews(c *gin.Context) {
+
+	title := c.PostForm("title")
+	slug := c.PostForm("slug")
+	content := c.PostForm("content")
+
+	categoryID, _ := strconv.ParseUint(c.PostForm("news_category_id"), 10, 64)
+	authorID, _ := strconv.ParseUint(c.PostForm("author_id"), 10, 64)
+
+	var filename string
+
+	file, err := c.FormFile("thumbnail")
+
+	if err == nil {
+
+		filename = file.Filename
+
+		if err := c.SaveUploadedFile(file, "./uploads/"+filename); err != nil {
+
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"success": false,
+				"message": "Gagal upload gambar",
+			})
+
+			return
+		}
+	}
+
+	news := models.News{
+
+		Title:          title,
+		Slug:           slug,
+		Content:        content,
+		Thumbnail:      filename,
+		NewsCategoryID: uint(categoryID),
+		AuthorID:       uint(authorID),
+		ViewCount:      0,
+	}
+
+	if err := config.DB.Create(&news).Error; err != nil {
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"success": false,
+			"message": err.Error(),
+		})
+
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "Berita berhasil ditambahkan",
 	})
 }

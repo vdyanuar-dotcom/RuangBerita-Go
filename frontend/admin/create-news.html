@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tambah Berita</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/admin.css" />
+
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+  </head>
+
+  <body>
+    <div class="d-flex">
+      <!-- Sidebar -->
+
+      <div class="sidebar">
+        <img src="../images/RB.svg" class="logo" />
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a class="active" href="berita.html">Berita</a>
+
+        <a href="login.html">Logout</a>
+      </div>
+
+      <!-- Content -->
+
+      <div class="content">
+        <h2 class="mb-4">Tambah Berita</h2>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <form id="newsForm">
+              <div class="mb-3">
+                <label>Judul</label>
+
+                <input id="title" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label>Slug</label>
+
+                <input id="slug" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label>Kategori</label>
+
+                <select id="category" class="form-select"></select>
+              </div>
+
+              <div class="mb-3">
+                <label>Author</label>
+
+                <select id="author" class="form-select"></select>
+              </div>
+
+              <div class="mb-3">
+                <label>Thumbnail</label>
+
+                <input id="thumbnail" type="file" class="form-control" />
+              </div>
+
+              <div class="mb-3">
+                <label>Isi Berita</label>
+
+                <textarea id="content"></textarea>
+              </div>
+
+              <button class="btn btn-primary">Simpan Berita</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/create-news.js"></script>
+  </body>
+</html>

@@ -22,9 +22,12 @@ func SetupRoutes(r *gin.Engine) {
 		api.GET("/news/:slug", controllers.GetNewsBySlug)
 		api.GET("/categories", controllers.GetCategories)
 		api.GET("/categories/:slug", controllers.GetNewsByCategory)
+		api.GET("/authors", controllers.GetAuthors)
 		api.GET("/popular", controllers.GetPopularNews)
 		api.GET("/banners", controllers.GetBanners)
 		api.GET("/related/:category/:slug", controllers.GetRelatedNews)
+		api.POST("/news", controllers.CreateNews)
+		api.DELETE("/news/:id", controllers.DeleteNews)
 	}
 
 }
